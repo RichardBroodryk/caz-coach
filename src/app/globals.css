@@ -242,7 +242,8 @@ select:focus, input:focus, textarea:focus { outline: none; border-color: var(--n
 /* ---------- footer ---------- */
 .site-footer { background: var(--navy-900); color: #b8c3e6; padding: 36px 0 28px; margin-top: 40px; font-size: 0.92rem; }
 .site-footer a { color: #fff; }
-.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 24px; }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.4fr; gap: 24px; }
+@media (max-width: 1000px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 760px) { .footer-grid { grid-template-columns: 1fr; } }
 .site-footer h4 { color: #fff; margin: 0 0 8px; }
 .site-footer ul { list-style: none; padding: 0; margin: 0; }

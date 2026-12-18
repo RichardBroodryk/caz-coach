@@ -32,8 +32,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <div>
               <h4>CAZ-Coach</h4>
               <p>
-                Cricket sessions, sorted — for the coaches who give up their evenings and weekends. Part of the Rugby Anthem Zone family, alongside{" "}
-                <a href="https://www.raz-coach.co.za">RAZ-Coach</a> for rugby and <a href="https://www.t-caz.co.za">T-CAZ</a>.
+                Cricket sessions, sorted — for the coaches who give up their evenings and weekends. Part of the Rugby Anthem Zone family.
               </p>
               <p className="small">© {new Date().getFullYear()} The Rugby Anthem Zone. All rights reserved.</p>
               <p className="small">
@@ -57,6 +56,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <li><Link href="/legal/">Privacy & terms</Link></li>
                 <li><a href={site.tiktokUrl}>Follow us on TikTok</a></li>
                 {site.email && <li><a href={`mailto:${site.email}`}>Contact</a></li>}
+              </ul>
+            </div>
+            <div>
+              <h4>Rugby Anthem Zone family</h4>
+              <ul>
+                <li><a href="https://www.rugbyanthemzone.com">Rugby Anthem Zone</a> — the rugby app</li>
+                <li><a href="https://www.t-raz.co.za">T-RAZ</a> — rugby travel</li>
+                <li><a href="https://www.raz-coach.co.za">RAZ-Coach</a> — rugby coaching</li>
+                <li><a href="https://www.t-caz.co.za">T-CAZ</a> — cricket travel</li>
               </ul>
             </div>
           </div>
