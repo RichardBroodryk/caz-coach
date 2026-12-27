@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
+import AccessBar from "@/components/AccessBar";
 import Header from "@/components/Header";
 import SwRegister from "@/components/SwRegister";
 import { site } from "@/lib/site";
@@ -26,6 +27,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en">
       <body>
         <Header />
+        <AccessBar />
         <main>{children}</main>
         <footer className="site-footer">
           <div className="container footer-grid">
@@ -52,7 +54,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <h4>About</h4>
               <ul>
                 <li><Link href="/pricing/">Pricing</Link></li>
-                <li><Link href="/founders/">Founders&apos; wall</Link></li>
                 <li><Link href="/legal/">Privacy & terms</Link></li>
                 <li><a href={site.tiktokUrl}>Follow us on TikTok</a></li>
                 {site.email && <li><a href={`mailto:${site.email}`}>Contact</a></li>}

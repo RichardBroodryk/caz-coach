@@ -1,6 +1,8 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import { z } from "zod";
+import { cookies } from "next/headers";
+import { COOKIE, accessOn, isValid, read } from "@/lib/access";
 import { DRILLS, DRILL_MAP } from "@/data/drills";
 import { eligible, grouping, sessionNotes } from "@/lib/generator";
 import { AGE_GROUPS, CONTACT_LABEL, type ContactLevel, type Kit, type Session, type SessionBlock, type SessionInput } from "@/lib/types";
@@ -10,6 +12,7 @@ export const maxDuration = 60;
 
 const MODEL = "claude-opus-5-5";
 const DAILY_LIMIT = Number(process.env.COACH_DAILY_LIMIT ?? 5);
+const PRO_DAILY_LIMIT = Number(process.env.COACH_PRO_DAILY_LIMIT ?? 25);
 
 const PlanSchema = z.object({
   title: z.string().describe("Short session title, max 60 characters"),
@@ -37,17 +40,17 @@ const InputSchema = z.object({
   kit: z.array(z.string()).max(10),
 });
 
-// best-effort per-instance limiter; swap for a store (e.g. Upstash) when Pro accounts launch
+// best-effort per-instance limiter; swap for a store (e.g. Upstash) if it is ever abused
 const hits = new Map<string, { n: number; day: string }>();
-function limited(ip: string) {
+function limited(who: string, max: number) {
   const day = new Date().toISOString().slice(0, 10);
-  const cur = hits.get(ip);
+  const cur = hits.get(who);
   if (!cur || cur.day !== day) {
-    hits.set(ip, { n: 1, day });
+    hits.set(who, { n: 1, day });
     return false;
   }
   cur.n++;
-  return cur.n > DAILY_LIMIT;
+  return cur.n > max;
 }
 
 const SYSTEM = `You are an experienced cricket coach educator who helps volunteer coaches fix real problems at training.
@@ -67,6 +70,10 @@ export async function POST(req: Request) {
   if (!process.env.ANTHROPIC_API_KEY) {
     return Response.json({ error: "The AI Coach isn't switched on yet.", offline: true }, { status: 503 });
   }
+  const access = await read((await cookies()).get(COOKIE)?.value);
+  if (accessOn() && !isValid(access)) {
+    return Response.json({ error: "Your free week has ended. Get full access on the pricing page to keep using the AI Coach." }, { status: 402 });
+  }
   let body: z.infer<typeof InputSchema>;
   try {
     body = InputSchema.parse(await req.json());
@@ -74,8 +81,9 @@ export async function POST(req: Request) {
     return Response.json({ error: "Please describe the problem in a sentence or two (up to 600 characters)." }, { status: 400 });
   }
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
-  if (limited(ip)) {
-    return Response.json({ error: `You've used today's ${DAILY_LIMIT} free AI Coach sessions. Come back tomorrow — or build one yourself with the session builder.` }, { status: 429 });
+  const max = isValid(access) && access.plan === "pro" ? PRO_DAILY_LIMIT : DAILY_LIMIT;
+  if (limited(isValid(access) ? access.email : ip, max)) {
+    return Response.json({ error: `You've used today's ${max} AI Coach sessions. Come back tomorrow — or build one yourself with the session builder.` }, { status: 429 });
   }
 
   const input: SessionInput = {

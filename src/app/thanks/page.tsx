@@ -19,30 +19,14 @@ export default function ThanksPage() {
       <div className="container card" style={{ margin: "28px auto 60px", maxWidth: 820 }}>
         <h2>What happens now</h2>
         <ul>
-          <li>Everything in CAZ-Coach is open to you right now — no login needed.</li>
-          <li>New Pro features are added through the season, and you get every one of them.</li>
+          <li>Press the button below to unlock CAZ-Coach on this device.</li>
+          <li>On another phone or computer, or if this one still looks locked, go to <Link href="/start/">the start page</Link> and enter the email you paid with.</li>
           <li>To manage or cancel your subscription, use the link in your receipt email.</li>
           <li>Not happy? You have 14 days for a full refund, no questions asked.</li>
         </ul>
         <div className="btn-row" style={{ marginTop: 18 }}>
-          <Link className="btn btn-gold" href="/build/">Build tonight&apos;s session</Link>
-          <Link className="btn btn-ghost" href="/coach/">Try the AI Coach</Link>
+          <a className="btn btn-gold" href="/api/access/refresh/?next=/build/">Unlock and build tonight&apos;s session</a>
         </div>
-        {site.email && (
-          <div className="notice info" style={{ marginTop: 22 }}>
-            <strong>Founder? Get your name on the wall.</strong>
-            <p style={{ margin: "6px 0 10px" }}>
-              Tell us your first name and club (for example &ldquo;Sam – Bath RFC U10s&rdquo;) and we&apos;ll add you to the{" "}
-              <Link href="/founders/">founders&apos; wall</Link>. Completely optional.
-            </p>
-            <a
-              className="btn btn-navy btn-sm"
-              href={`mailto:${site.email}?subject=${encodeURIComponent("Founders' wall")}&body=${encodeURIComponent("First name:\nClub / team:\nCountry:\n")}`}
-            >
-              Add me to the founders&apos; wall
-            </a>
-          </div>
-        )}
         {site.email && (
           <p className="small muted" style={{ marginTop: 18 }}>
             Questions? Email <a href={`mailto:${site.email}`}>{site.email}</a>.

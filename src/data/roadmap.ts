@@ -1,4 +1,4 @@
-/** Ideas founders vote on. Nothing here is promised or included in any plan yet. */
+/** Ideas coaches vote on. Nothing here is promised or included in any plan yet. */
 export const ROADMAP = [
   { id: "video", title: "Video match highlights", text: "Upload match video and get clips of wickets, boundaries and catches, per player." },
   { id: "workload", title: "Bowling workload tracker", text: "Log overs per bowler each week and get a warning before a young bowler does too much." },

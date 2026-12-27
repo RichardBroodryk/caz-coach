@@ -1,6 +1,6 @@
-// RAZ-Coach service worker: network first, fall back to cache so sessions open at the field.
-const CACHE = "raz-coach-v1";
-const CORE = ["/", "/build/", "/drills/", "/session/", "/season/", "/squad/"];
+// CAZ-Coach service worker: network first, fall back to cache so sessions open at the field.
+const CACHE = "caz-coach-v2";
+const CORE = ["/", "/drills/"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
@@ -19,12 +19,13 @@ self.addEventListener("fetch", (e) => {
   e.respondWith(
     fetch(req)
       .then((res) => {
-        if (res.ok) {
+        // a redirect means the page is locked, so never save it under the app page's address
+        if (res.ok && !res.redirected) {
           const copy = res.clone();
           caches.open(CACHE).then((c) => c.put(req, copy));
         }
         return res;
       })
-      .catch(() => caches.match(req, { ignoreSearch: url.pathname.startsWith("/session/") }).then((r) => r || caches.match("/build/"))),
+      .catch(() => caches.match(req, { ignoreSearch: url.pathname.startsWith("/session/") }).then((r) => r || caches.match("/build/")).then((r) => r || caches.match("/"))),
   );
 });

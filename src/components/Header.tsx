@@ -29,7 +29,7 @@ export default function Header() {
             </Link>
           ))}
           <Link href="/pricing/" className="cta">
-            Founder offer
+            Pricing
           </Link>
         </nav>
       </div>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import PitchDiagram from "@/components/PitchDiagram";
 import { DRILLS, DRILL_MAP } from "@/data/drills";
+import { site } from "@/lib/site";
 
 const FEATURES = [
   { ico: "⚡", t: "A full session in 30 seconds", d: "Age group, numbers, focus — done. Warm-up to cool-down, timed to the minute, with water breaks and group sizes worked out." },
@@ -19,7 +20,7 @@ export default function Home() {
         <div className="container hero-grid">
           <div>
             <img className="hero-logo" src="/brand/logo.png" alt="CAZ-Coach" width={1000} height={360} />
-            <span className="badge">FREE DURING BETA · CRICKET</span>
+            <span className="badge">FREE FOR 7 DAYS · CRICKET</span>
             <h1>
               Tonight&apos;s training, <span>sorted in 30 seconds.</span>
             </h1>
@@ -27,10 +28,10 @@ export default function Home() {
               CAZ-Coach builds a complete, age-safe cricket session for the players who actually turned up — with animated drills you can run straight from your phone.
             </p>
             <div className="btn-row">
-              <Link className="btn btn-gold" href="/build/">Build a free session</Link>
+              <Link className="btn btn-gold" href="/build/">Start your free week</Link>
               <Link className="btn btn-ghost" href="/drills/">See the drills</Link>
             </div>
-            <p className="small" style={{ color: "#b9dcc6", marginTop: 14 }}>No sign-up. Works offline at the field. {DRILLS.length} drills from U8 to senior.</p>
+            <p className="small" style={{ color: "#b9dcc6", marginTop: 14 }}>No card needed. Works offline at the field. {DRILLS.length} drills from U8 to senior.</p>
           </div>
           <div className="hero-card">
             <PitchDiagram diagram={hero.diagram} controls={false} title={hero.name} />
@@ -109,13 +110,13 @@ export default function Home() {
 
       <section className="section alt">
         <div className="container center">
-          <h2>Founder offer: $29 for your first year</h2>
+          <h2>Free for 7 days, then {site.price} for your first year</h2>
           <p className="muted" style={{ maxWidth: 640, margin: "0 auto 20px" }}>
-            Everything is free while we&apos;re in beta. Become a founder member now to lock in Pro at $29 for your first year (then $49.99) — and get a vote on what we build next.
+            Try everything for a week with just your email. No card needed. After 7 days the app locks until you choose full access. From the second year it&apos;s {site.renewalPrice} a year.
           </p>
           <div className="btn-row" style={{ justifyContent: "center" }}>
-            <Link className="btn btn-gold" href="/pricing/">See the founder offer</Link>
-            <Link className="btn btn-ghost" href="/coach/">Try the AI Coach</Link>
+            <Link className="btn btn-gold" href="/start/">Start your free week</Link>
+            <Link className="btn btn-ghost" href="/pricing/">See what you get</Link>
           </div>
         </div>
       </section>
