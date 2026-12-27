@@ -27,6 +27,9 @@ export async function POST(req: Request) {
     const access = await lookup(input.data.email, true);
     return remember(NextResponse.json({ ok: isValid(access) }), access);
   } catch (err) {
+    // Polar checks that the email's domain can receive mail
+    if (err instanceof Error && err.message.endsWith(": 422"))
+      return NextResponse.json({ error: "That email address doesn't look right. Please check it and try again." }, { status: 400 });
     console.error(err);
     return NextResponse.json({ error: "We couldn't check your access just now. Please try again in a minute." }, { status: 502 });
   }
